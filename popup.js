@@ -17,6 +17,10 @@ document.addEventListener('DOMContentLoaded', () => {
 		}
 		const selectedRadio = Array.from(modeRadios).find(r => r.value === items.mode);
 		if (selectedRadio) selectedRadio.checked = true;
+
+		// Apply the saved state without animating, then turn animations back on.
+		void document.body.offsetHeight;
+		document.body.classList.remove('preload');
 	});
 
 	for (const [key, toggle] of Object.entries(toggles)) {

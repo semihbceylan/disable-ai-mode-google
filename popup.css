@@ -214,6 +214,12 @@ h1 {
 	border-radius: 50%;
 }
 
+/* No toggle animation while saved settings load */
+.preload .slider,
+.preload .slider:before {
+	transition: none;
+}
+
 input:checked+.slider {
 	background-color: var(--primary-color);
 }
