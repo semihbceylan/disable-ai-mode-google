@@ -54,10 +54,13 @@
 				<div class="setting-label-row">
 					<label>AI Mode Tab</label>
 					<div class="info-tooltip">
-						<svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true">
-							<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
-						</svg>
-						<div class="tooltip-content">
+						<button type="button" class="info-button" id="info-button"
+							aria-label="Show AI Mode Tab examples" aria-expanded="false" aria-controls="ai-mode-tooltip">
+							<svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true">
+								<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+							</svg>
+						</button>
+						<div class="tooltip-content" id="ai-mode-tooltip">
 							<img src="images/ai-mode-info.png" alt="AI Mode Tab demo">
 						</div>
 					</div>

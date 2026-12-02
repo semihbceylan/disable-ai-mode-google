@@ -45,14 +45,36 @@ document.addEventListener('DOMContentLoaded', () => {
 		menuButton.setAttribute('aria-expanded', String(open));
 	}
 
+	const infoTooltip = document.querySelector('.info-tooltip');
+	const infoButton = document.getElementById('info-button');
+
+	// The examples tooltip also opens on click, for keyboard and touch users
+	function setTooltipOpen(open) {
+		infoTooltip.classList.toggle('open', open);
+		infoButton.setAttribute('aria-expanded', String(open));
+	}
+
 	menuButton.addEventListener('click', (e) => {
 		e.stopPropagation();
+		setTooltipOpen(false);
 		setMenuOpen(!dropdownMenu.classList.contains('show'));
 	});
 
-	document.addEventListener('click', () => setMenuOpen(false));
+	infoButton.addEventListener('click', (e) => {
+		e.stopPropagation();
+		setMenuOpen(false);
+		setTooltipOpen(!infoTooltip.classList.contains('open'));
+	});
+
+	document.addEventListener('click', () => {
+		setMenuOpen(false);
+		setTooltipOpen(false);
+	});
 
 	document.addEventListener('keydown', (e) => {
-		if (e.key === 'Escape') setMenuOpen(false);
+		if (e.key === 'Escape') {
+			setMenuOpen(false);
+			setTooltipOpen(false);
+		}
 	});
 });
