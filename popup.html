@@ -12,8 +12,8 @@
 	<div class="popup-container">
 		<header>
 			<div class="header-title">
-				<img src="icons/icon48.png" alt="Logo" class="logo">
-				<h1>Settings</h1>
+				<img src="icons/icon128.png" alt="Logo" class="logo">
+				<h1>Disable AI Mode &amp; AI Overview</h1>
 			</div>
 			<div class="header-menu">
 				<button type="button" class="menu-icon" id="menu-button" title="More options"
@@ -33,7 +33,7 @@
 						<svg viewBox="0 0 24 24" aria-hidden="true">
 							<path d="M20 8h-2.81c-.45-.78-1.07-1.45-1.82-1.96L17 4.41 15.59 3l-2.17 2.17C12.96 5.06 12.49 5 12 5c-.49 0-.96.06-1.41.17L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8zm-6 8h-4v-2h4v2zm0-4h-4v-2h4v2z" />
 						</svg>
-						Report Bug</a>
+						Report a Bug</a>
 					<a href="https://ceylanware.com.tr/disable-ai-mode-google" target="_blank" class="dropdown-item">
 						<svg viewBox="0 0 24 24" aria-hidden="true">
 							<path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
@@ -44,7 +44,7 @@
 						<svg viewBox="0 0 24 24" aria-hidden="true">
 							<path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
 						</svg>
-						Leave Review</a>
+						Leave a Review</a>
 				</div>
 			</div>
 		</header>
@@ -65,24 +65,20 @@
 						</div>
 					</div>
 				</div>
-				<div class="radio-group">
-					<label class="radio-item">
-						<input type="radio" name="ai-mode" value="hide" checked>
-						<span class="radio-label">Hide Completely</span>
-					</label>
-					<label class="radio-item">
-						<input type="radio" name="ai-mode" value="relocate">
-						<span class="radio-label">Move to End</span>
-					</label>
-					<label class="radio-item">
-						<input type="radio" name="ai-mode" value="show">
-						<span class="radio-label">Show Normally</span>
-					</label>
+				<div class="segmented" role="radiogroup" aria-label="AI Mode Tab">
+					<input type="radio" id="mode-hide" name="ai-mode" value="hide" checked>
+					<input type="radio" id="mode-relocate" name="ai-mode" value="relocate">
+					<input type="radio" id="mode-show" name="ai-mode" value="show">
+					<span class="segment-indicator" aria-hidden="true"></span>
+					<label class="segment" for="mode-hide" title="Hide Completely">Hide</label>
+					<label class="segment" for="mode-relocate" title="Move to End">Move to End</label>
+					<label class="segment" for="mode-show" title="Show Normally">Show</label>
 				</div>
 			</div>
 			<div class="setting-item">
 				<div class="setting-info">
 					<label for="ai-overview-toggle">Disable AI Overview</label>
+					<p>AI summaries above the results</p>
 				</div>
 				<label class="switch">
 					<input type="checkbox" id="ai-overview-toggle" checked>
@@ -102,6 +98,7 @@
 			<div class="setting-item">
 				<div class="setting-info">
 					<label for="paa-toggle">Hide "People also ask"</label>
+					<p>Expandable related questions</p>
 				</div>
 				<label class="switch">
 					<input type="checkbox" id="paa-toggle">

@@ -1,4 +1,5 @@
 :root {
+	color-scheme: light dark;
 	--primary-color: #4285f4;
 	--bg-color: #ffffff;
 	--text-color: #202124;
@@ -10,6 +11,7 @@
 	--border-color: #e8eaed;
 	--radio-bg: #f1f3f4;
 	--radio-hover-bg: #e8eaed;
+	--segment-active-bg: #ffffff;
 	--slider-bg: #ccc;
 	--slider-knob: #ffffff;
 	--tooltip-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
@@ -27,6 +29,7 @@
 		--border-color: #3c4043;
 		--radio-bg: #3c4043;
 		--radio-hover-bg: #4a4d51;
+		--segment-active-bg: #5f6368;
 		--slider-bg: #5f6368;
 		--slider-knob: #e8eaed;
 		--tooltip-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
@@ -39,7 +42,7 @@ html {
 
 body {
 	margin: 0;
-	font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+	font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 	background-color: var(--body-bg);
 	color: var(--text-color);
 	width: 320px;
@@ -71,15 +74,16 @@ header {
 }
 
 .logo {
-	width: 24px;
-	height: 24px;
-	margin-right: 12px;
+	width: 30px;
+	height: 30px;
+	margin-right: 10px;
 }
 
 h1 {
-	font-size: 18px;
+	font-size: 15px;
 	margin: 0;
-	font-weight: 500;
+	font-weight: 600;
+	white-space: nowrap;
 }
 
 /* Header Dropdown Menu */
@@ -165,8 +169,9 @@ h1 {
 
 .setting-info label {
 	display: block;
+	font-size: 14px;
 	font-weight: 500;
-	margin-bottom: 4px;
+	margin-bottom: 3px;
 }
 
 .setting-info p {
@@ -242,6 +247,7 @@ input:checked+.slider:before {
 }
 
 .setting-label-row label {
+	font-size: 14px;
 	font-weight: 500;
 }
 
@@ -311,39 +317,90 @@ input:checked+.slider:before {
 	}
 }
 
-.radio-group {
+/* AI Mode Tab segmented control
+   The radios sit before the indicator and labels so that plain sibling
+   selectors (~) can style them; no :has() needed. */
+.segmented {
 	display: flex;
-	flex-direction: column;
-	gap: 8px;
+	gap: 4px;
 	width: 100%;
-}
-
-.radio-item {
-	display: flex;
-	align-items: center;
-	padding: 10px 12px;
+	box-sizing: border-box;
+	padding: 4px;
 	background: var(--radio-bg);
 	border-radius: var(--border-radius);
+	position: relative;
+}
+
+.segmented input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* The selected "pill" slides behind the options */
+.segment-indicator {
+	position: absolute;
+	top: 4px;
+	bottom: 4px;
+	left: 4px;
+	width: calc((100% - 16px) / 3);
+	border-radius: 9px;
+	background: var(--segment-active-bg);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+	transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+	pointer-events: none;
+}
+
+#mode-relocate:checked~.segment-indicator {
+	transform: translateX(calc(100% + 4px));
+}
+
+#mode-show:checked~.segment-indicator {
+	transform: translateX(calc(200% + 8px));
+}
+
+.preload .segment-indicator {
+	transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.segment-indicator {
+		transition: none;
+	}
+}
+
+.segment {
+	flex: 1;
+	position: relative;
+	z-index: 1;
+	padding: 8px 0;
+	border-radius: 9px;
+	font-size: 13px;
+	text-align: center;
 	cursor: pointer;
 	transition: background 0.2s;
 }
 
-.radio-item:hover {
+.segment:hover {
 	background: var(--radio-hover-bg);
 }
 
-.radio-item input {
-	margin-right: 12px;
+#mode-hide:checked~.segment[for="mode-hide"],
+#mode-relocate:checked~.segment[for="mode-relocate"],
+#mode-show:checked~.segment[for="mode-show"] {
+	background: none;
+	font-weight: 600;
 }
 
-.radio-label {
-	font-size: 14px;
+#mode-hide:focus-visible~.segment[for="mode-hide"],
+#mode-relocate:focus-visible~.segment[for="mode-relocate"],
+#mode-show:focus-visible~.segment[for="mode-show"] {
+	outline: 2px solid var(--primary-color);
+	outline-offset: 2px;
 }
 
 footer {
 	margin-top: 16px;
-	padding-top: 12px;
-	border-top: 1px solid var(--border-color);
 	text-align: center;
 }
 
