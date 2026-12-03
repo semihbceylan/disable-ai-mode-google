@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		}
 		const selectedRadio = Array.from(modeRadios).find(r => r.value === items.mode);
 		if (selectedRadio) selectedRadio.checked = true;
+		updateStatVisibility();
 
 		// Apply the saved state without animating, then turn animations back on.
 		void document.body.offsetHeight;
@@ -34,7 +35,42 @@ document.addEventListener('DOMContentLoaded', () => {
 			chrome.storage.sync.set({
 				mode: e.target.value
 			});
+			updateStatVisibility();
 		});
+	});
+
+	// Blocked-so-far counters, written by the content script
+	const stats = { overviewsHidden: 0, aiTabsHidden: 0, aiTabsMoved: 0 };
+	const numberFormat = new Intl.NumberFormat('en-US');
+
+	function selectedMode() {
+		const checked = Array.from(modeRadios).find(r => r.checked);
+		return checked ? checked.value : 'hide';
+	}
+
+	// The AI Mode tab counters only show once they have counted something
+	// or their option is selected, so unused options don't show a zero
+	function updateStatVisibility() {
+		const mode = selectedMode();
+		document.getElementById('stat-aiTabsHidden').hidden = !stats.aiTabsHidden && mode !== 'hide';
+		document.getElementById('stat-aiTabsMoved').hidden = !stats.aiTabsMoved && mode !== 'relocate';
+	}
+
+	function renderStats(items) {
+		for (const key of Object.keys(stats)) {
+			if (key in items) stats[key] = items[key];
+			document.querySelector(`#stat-${key} .stat-num`).textContent = numberFormat.format(stats[key]);
+		}
+		updateStatVisibility();
+	}
+
+	chrome.storage.local.get(stats, renderStats);
+
+	chrome.storage.onChanged.addListener((changes, area) => {
+		if (area !== 'local') return;
+		const items = {};
+		for (const [key, change] of Object.entries(changes)) items[key] = change.newValue || 0;
+		renderStats(items);
 	});
 
 	const menuButton = document.getElementById('menu-button');

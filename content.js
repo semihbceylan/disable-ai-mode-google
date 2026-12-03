@@ -29,6 +29,30 @@
 	let tabPositionMarker = null;
 	let scheduled = false;
 
+	// Running totals shown in the popup, kept on this device only (chrome.storage.local).
+	// Each kind is counted at most once per search page, since Google re-renders the
+	// same elements many times while a page loads.
+	let countedPage = null;
+	const countedKinds = new Set();
+
+	function searchPageKey() {
+		const params = new URLSearchParams(location.search);
+		return [location.pathname, params.get('q'), params.get('udm'), params.get('tbm'), params.get('start')].join('|');
+	}
+
+	function countOnce(kind) {
+		const page = searchPageKey();
+		if (page !== countedPage) {
+			countedPage = page;
+			countedKinds.clear();
+		}
+		if (countedKinds.has(kind)) return;
+		countedKinds.add(kind);
+		chrome.storage.local.get({ [kind]: 0 }, (items) => {
+			chrome.storage.local.set({ [kind]: items[kind] + 1 });
+		});
+	}
+
 	// The AI Mode page itself (udm=50) is left alone so it keeps working if the user opens it
 	function isAiModePage() {
 		return new URLSearchParams(location.search).get('udm') === '50';
@@ -104,8 +128,8 @@
 
 	refreshSettings(scheduleProcess);
 
-	chrome.storage.onChanged.addListener(() => {
-		refreshSettings(scheduleProcess);
+	chrome.storage.onChanged.addListener((changes, area) => {
+		if (area === 'sync') refreshSettings(scheduleProcess);
 	});
 
 	function findAiTab() {
@@ -127,6 +151,7 @@
 
 		if (settings.mode === 'hide') {
 			hideElement(aiTab, 'extHiddenTab');
+			if (!isAiModePage()) countOnce('aiTabsHidden');
 		} else if (settings.mode === 'relocate') {
 			restoreElement(aiTab, 'extHiddenTab');
 			const parent = aiTab.parentNode;
@@ -137,6 +162,7 @@
 					parent.insertBefore(tabPositionMarker, aiTab);
 				}
 				parent.appendChild(aiTab);
+				countOnce('aiTabsMoved');
 			}
 		} else {
 			restoreElement(aiTab, 'extHiddenTab');
@@ -154,7 +180,10 @@
 			return;
 		}
 
-		document.querySelectorAll(AI_OVERVIEW_SELECTORS).forEach(el => {
+		const overviews = document.querySelectorAll(AI_OVERVIEW_SELECTORS);
+		if (overviews.length) countOnce('overviewsHidden');
+
+		overviews.forEach(el => {
 			// .MjjYud is usually a safe result block container.
 			const parent = el.closest('.MjjYud');
 			if (parent && !containsResults(parent)) {
