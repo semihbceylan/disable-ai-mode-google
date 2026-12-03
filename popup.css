@@ -432,14 +432,3 @@ input:checked+.slider:before {
 	white-space: nowrap;
 	color: var(--subtext-color);
 }
-
-footer {
-	margin-top: 16px;
-	text-align: center;
-}
-
-footer p {
-	font-size: 11px;
-	color: var(--subtext-color);
-	margin: 0;
-}

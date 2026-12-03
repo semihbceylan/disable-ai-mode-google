@@ -76,7 +76,7 @@ You can change the following options:
 - **Hide "People also ask"** (off by default)
   - Hides the "People also ask" question box in search results.
 
-Changes apply instantly to open Google tabs. If you open AI Mode yourself, it keeps working.
+If you open AI Mode yourself, it keeps working.
 
 At the bottom of the popup you can see how many AI Overviews and AI Mode tabs have been hidden
 (or moved) so far. Each kind is counted once per search page.
