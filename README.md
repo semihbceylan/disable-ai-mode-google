@@ -116,6 +116,11 @@ To test changes, reload the extension via the Extensions page and refresh any op
 To build the Chrome Web Store upload, run `scripts/package.sh`. It writes
 `dist/disable-ai-mode-google-<version>.zip` with only the files the extension needs.
 
+To make a release, run `scripts/release.sh <version> "<summary>" [notes.md]` on a clean `main`.
+It bumps the version in `manifest.json`, commits, creates the tag `v<version>` and builds the zip.
+Pushing the tag (`git push origin main v<version>`) publishes a GitHub release with the zip and
+the notes attached (`.github/workflows/release.yml`). The Chrome Web Store upload is still manual.
+
 ### Structure
 
 ```
@@ -126,7 +131,8 @@ manifest.json     # extension manifest
 icons/            # extension icons (icon512.png is the source for the smaller sizes)
 images/           # popup images
 store/            # Chrome Web Store listing: screenshots, promo tile, description
-scripts/          # packaging script
+scripts/          # packaging and release scripts
+.github/workflows/ # publishes GitHub releases for version tags
 ```
 
 Feel free to modify selectors or add additional hiding rules as Google updates their markup.
