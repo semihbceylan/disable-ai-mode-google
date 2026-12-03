@@ -25,6 +25,8 @@ The extension is built using plain JavaScript and CSS; it runs at `document_star
 - **Hide AI buttons** – removes the "AI Mode" button in the search bar, the AI shortcuts on the
   Google homepage ("Create images", "Ask about files", ...) and the "Ask Gemini" tab.
 - **Hide "People also ask"** – optional, off by default.
+- **Hidden-item counter** – the popup shows how many AI Overviews and AI Mode tabs have been
+  hidden. The counts are kept on your device only (`chrome.storage.local`).
 - **Works on every Google Search domain** and in every language.
 - **No network requests** – everything runs locally; the extension loads nothing from the internet.
 - **Persistent settings** – preferences are stored with `chrome.storage.sync` and sync across
@@ -60,9 +62,9 @@ After installation, click the extension icon in the toolbar to open the settings
 You can change the following options:
 
 - **AI Mode Tab**
-  - *Hide Completely*: removes the AI Mode tab.
+  - *Hide*: removes the AI Mode tab.
   - *Move to End*: moves the tab to the end of the navigation list.
-  - *Show Normally*: leaves the tab alone (useful for temporarily disabling the extension).
+  - *Show*: leaves the tab alone (useful for temporarily disabling the extension).
 
 - **Disable AI Overview**
   - When checked, blocks generative AI answer boxes from appearing in search results.
@@ -75,6 +77,9 @@ You can change the following options:
   - Hides the "People also ask" question box in search results.
 
 Changes apply instantly to open Google tabs. If you open AI Mode yourself, it keeps working.
+
+At the bottom of the popup you can see how many AI Overviews and AI Mode tabs have been hidden
+(or moved) so far. Each kind is counted once per search page.
 
 ---
 
@@ -108,6 +113,9 @@ with your Google domain, language and a screenshot.
 
 To test changes, reload the extension via the Extensions page and refresh any open Google tabs.
 
+To build the Chrome Web Store upload, run `scripts/package.sh`. It writes
+`dist/disable-ai-mode-google-<version>.zip` with only the files the extension needs.
+
 ### Structure
 
 ```
@@ -115,8 +123,10 @@ content.js        # main content script
 content.css       # early CSS hiding rules
 popup.html/js/css # options UI
 manifest.json     # extension manifest
-icons/            # extension icons
+icons/            # extension icons (icon512.png is the source for the smaller sizes)
 images/           # popup images
+store/            # Chrome Web Store listing: screenshots, promo tile, description
+scripts/          # packaging script
 ```
 
 Feel free to modify selectors or add additional hiding rules as Google updates their markup.
