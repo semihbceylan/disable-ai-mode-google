@@ -1,0 +1,32 @@
+Disable AI Mode & AI Overview removes Google's AI features from search results and restores the classic Google search experience.
+
+If you prefer traditional search results without the AI Mode tab or AI-generated summaries, this extension helps you keep Google Search clean, simple, and distraction-free.
+
+Features
+• Hide or move the AI Mode tab
+• Hide Google AI Overview from search results
+• Hide AI buttons and shortcuts
+• Optionally hide the "People also ask" section
+• See how many AI Overviews and AI Mode tabs have been hidden
+• Works across Google Search domains worldwide
+• Instant changes without refreshing
+• Lightweight and fast
+
+The extension works automatically when you open Google Search and applies your selected settings immediately.
+
+What's New in Version 2.1
+• A redesigned settings popup that follows your system's light or dark theme
+• A counter that shows how many AI Overviews and AI Mode tabs have been hidden
+• Sharper icons
+• The AI Mode Tab examples now open with a click, so they also work with the keyboard and on touch screens
+• Fixed switches animating every time the popup opened
+
+Why use this extension?
+This extension allows you to remove or control unwanted AI elements and browse Google the way you prefer.
+
+Privacy
+This extension does not collect or transmit any personal data. All modifications are applied locally in your browser, and your preferences are saved using Chrome's built-in storage. The hidden-item counts are stored only on your device.
+
+Open Source
+This project is free and open source. You can view the source code or provide feedback on GitHub:
+https://github.com/semihbceylan/disable-ai-mode-google
