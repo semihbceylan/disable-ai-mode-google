@@ -48,9 +48,14 @@
 		}
 		if (countedKinds.has(kind)) return;
 		countedKinds.add(kind);
-		chrome.storage.local.get({ [kind]: 0 }, (items) => {
-			chrome.storage.local.set({ [kind]: items[kind] + 1 });
-		});
+		try {
+			chrome.storage.local.get({ [kind]: 0 }, (items) => {
+				chrome.storage.local.set({ [kind]: items[kind] + 1 });
+			});
+		} catch {
+			// The extension was updated or reloaded while this tab was open, so this old
+			// copy of the script can't save counts any more. Hiding still works.
+		}
 	}
 
 	// The AI Mode page itself (udm=50) is left alone so it keeps working if the user opens it
@@ -181,7 +186,6 @@
 		}
 
 		const overviews = document.querySelectorAll(AI_OVERVIEW_SELECTORS);
-		if (overviews.length) countOnce('overviewsHidden');
 
 		overviews.forEach(el => {
 			// .MjjYud is usually a safe result block container.
@@ -192,6 +196,7 @@
 				hideElement(el, 'extHidden');
 			}
 		});
+		if (overviews.length) countOnce('overviewsHidden');
 
 		// Hide the AI Overview's wrapper so no gap is left behind, but keep the
 		// "Showing results for" spelling suggestion visible when it shares the wrapper
