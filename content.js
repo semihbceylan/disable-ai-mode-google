@@ -236,7 +236,8 @@
 
 		// Fallback for the search bar's AI Mode button if its markup changes
 		document.querySelectorAll('form[role="search"] button, form[role="search"] [role="button"]').forEach(btn => {
-			if (btn.textContent.trim() === TARGET_TEXT) {
+			// innerText skips the <style> Google puts inside the button
+			if (btn.innerText.trim() === TARGET_TEXT) {
 				hideElement(btn, 'extHiddenButton');
 			}
 		});
