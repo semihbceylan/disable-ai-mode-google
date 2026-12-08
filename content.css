@@ -22,6 +22,7 @@ html.ext-hide-ai-tab div[role="listitem"]:has(a[href*="udm=50"]) {
 
 /* 3. Hide AI buttons: AI Mode button in the search bar, homepage AI shortcuts, Ask Gemini */
 html.ext-hide-ai-buttons:not(.ext-ai-mode-page) [jsname="B6rgad"],
+html.ext-hide-ai-buttons:not(.ext-ai-mode-page) [role="button"][jsname="pLYtdd"][data-azi="5"],
 html.ext-hide-ai-buttons div.jLddNe[data-azi]:not(.lsjMhf),
 html.ext-hide-ai-buttons [role="navigation"] a[href*="gemini.google"],
 html.ext-hide-ai-buttons div[role="listitem"]:has(a[href*="gemini.google"]) {

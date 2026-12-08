@@ -48,12 +48,11 @@ document.addEventListener('DOMContentLoaded', () => {
 		return checked ? checked.value : 'hide';
 	}
 
-	// Keep saved totals, but don't show moved tabs while Hide is selected.
-	// Otherwise show tab counters once used or while their option is selected.
+	// Show only the tab counter for the selected mode, keeping all saved totals.
 	function updateStatVisibility() {
 		const mode = selectedMode();
-		document.getElementById('stat-aiTabsHidden').hidden = !stats.aiTabsHidden && mode !== 'hide';
-		document.getElementById('stat-aiTabsMoved').hidden = mode === 'hide' || (!stats.aiTabsMoved && mode !== 'relocate');
+		document.getElementById('stat-aiTabsHidden').hidden = mode !== 'hide';
+		document.getElementById('stat-aiTabsMoved').hidden = mode !== 'relocate';
 	}
 
 	function renderStats(items) {

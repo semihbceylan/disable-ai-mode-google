@@ -6,7 +6,7 @@ const { test } = require('node:test');
 
 const source = fs.readFileSync(path.join(__dirname, '../popup.js'), 'utf8');
 
-function loadPopup(mode, moved, statsFirst = false) {
+function loadPopup(mode, totals = {}, statsFirst = false) {
 	function element() {
 		return {
 			listeners: {},
@@ -43,7 +43,7 @@ function loadPopup(mode, moved, statsFirst = false) {
 				set(items) { settingsWrites.push(items.mode); }
 			},
 			local: {
-				get(defaults, callback) { readStats = () => callback({ ...defaults, aiTabsHidden: 12, aiTabsMoved: moved }); },
+				get(defaults, callback) { readStats = () => callback({ ...defaults, ...totals }); },
 				set(items) { localWrites.push(items); }
 			},
 			onChanged: { addListener(callback) { changed = callback; } }
@@ -52,47 +52,56 @@ function loadPopup(mode, moved, statsFirst = false) {
 	document.listeners.DOMContentLoaded();
 	for (const read of statsFirst ? [readStats, readSettings] : [readSettings, readStats]) read();
 	return {
-		stat: getElement('stat-aiTabsMoved'),
-		number: getElement('#stat-aiTabsMoved .stat-num'),
+		stat: key => getElement(`stat-${key}`),
+		number: key => getElement(`#stat-${key} .stat-num`).textContent,
 		settingsWrites, localWrites,
 		select(value) {
 			radios.forEach(radio => { radio.checked = radio.value === value; });
 			radios.find(radio => radio.checked).listeners.change({ target: { value } });
 		},
-		updateMoved(value) { changed({ aiTabsMoved: { newValue: value } }, 'local'); }
+		updateTotals(items) {
+			changed(Object.fromEntries(Object.entries(items).map(([key, value]) => [key, { newValue: value }])), 'local');
+		}
 	};
 }
 
-for (const statsFirst of [false, true]) {
-	test(`Hide suppresses a saved moved count regardless of load order (statsFirst=${statsFirst})`, () => {
-		const popup = loadPopup('hide', 1234, statsFirst);
-		assert.equal(popup.stat.hidden, true);
-		assert.equal(popup.number.textContent, '1,234');
-		assert.deepEqual(popup.localWrites, []);
-	});
+function assertVisibility(popup, mode) {
+	assert.notEqual(popup.stat('overviewsHidden').hidden, true);
+	assert.equal(popup.stat('aiTabsHidden').hidden, mode !== 'hide');
+	assert.equal(popup.stat('aiTabsMoved').hidden, mode !== 'relocate');
 }
 
-test('switching modes preserves totals and reveals the latest moved count', () => {
-	const popup = loadPopup('relocate', 42);
-	assert.equal(popup.stat.hidden, false);
-	popup.select('hide');
-	assert.equal(popup.stat.hidden, true);
-	popup.updateMoved(43);
-	assert.equal(popup.stat.hidden, true);
-	popup.select('relocate');
-	assert.equal(popup.stat.hidden, false);
-	assert.equal(popup.number.textContent, '43');
-	assert.deepEqual(popup.settingsWrites, ['hide', 'relocate']);
+for (const mode of ['hide', 'relocate', 'show']) {
+	for (const statsFirst of [false, true]) {
+		for (const total of [0, 1234]) {
+			test(`${mode}: only relevant counters show (total=${total}, statsFirst=${statsFirst})`, () => {
+				const totals = { overviewsHidden: total, aiTabsHidden: total, aiTabsMoved: total };
+				const popup = loadPopup(mode, totals, statsFirst);
+				assertVisibility(popup, mode);
+				for (const key of Object.keys(totals)) {
+					assert.equal(popup.number(key), total ? '1,234' : '0');
+				}
+				assert.deepEqual(popup.localWrites, []);
+			});
+		}
+	}
+}
+
+test('switching all modes preserves saved totals and updates received while hidden', () => {
+	const popup = loadPopup('hide', { overviewsHidden: 100, aiTabsHidden: 12, aiTabsMoved: 42 });
+	for (const mode of ['relocate', 'show', 'hide']) {
+		popup.select(mode);
+		assertVisibility(popup, mode);
+	}
+	popup.updateTotals({ overviewsHidden: 101, aiTabsHidden: 13, aiTabsMoved: 43 });
+	assertVisibility(popup, 'hide');
+	for (const mode of ['show', 'relocate', 'hide']) {
+		popup.select(mode);
+		assertVisibility(popup, mode);
+		assert.equal(popup.number('overviewsHidden'), '101');
+		assert.equal(popup.number('aiTabsHidden'), '13');
+		assert.equal(popup.number('aiTabsMoved'), '43');
+	}
+	assert.deepEqual(popup.settingsWrites, ['relocate', 'show', 'hide', 'show', 'relocate', 'hide']);
 	assert.deepEqual(popup.localWrites, []);
-});
-
-test('Move to End shows zero before the first move', () => {
-	const popup = loadPopup('relocate', 0);
-	assert.equal(popup.stat.hidden, false);
-	assert.equal(popup.number.textContent, '0');
-});
-
-test('Show keeps its existing behavior: only display moved totals once used', () => {
-	assert.equal(loadPopup('show', 0).stat.hidden, true);
-	assert.equal(loadPopup('show', 42).stat.hidden, false);
 });
