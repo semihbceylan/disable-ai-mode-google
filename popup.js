@@ -48,12 +48,12 @@ document.addEventListener('DOMContentLoaded', () => {
 		return checked ? checked.value : 'hide';
 	}
 
-	// The AI Mode tab counters only show once they have counted something
-	// or their option is selected, so unused options don't show a zero
+	// Keep saved totals, but don't show moved tabs while Hide is selected.
+	// Otherwise show tab counters once used or while their option is selected.
 	function updateStatVisibility() {
 		const mode = selectedMode();
 		document.getElementById('stat-aiTabsHidden').hidden = !stats.aiTabsHidden && mode !== 'hide';
-		document.getElementById('stat-aiTabsMoved').hidden = !stats.aiTabsMoved && mode !== 'relocate';
+		document.getElementById('stat-aiTabsMoved').hidden = mode === 'hide' || (!stats.aiTabsMoved && mode !== 'relocate');
 	}
 
 	function renderStats(items) {
