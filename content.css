@@ -34,3 +34,60 @@ html.ext-hide-paa div[jscontroller="Da4hkd"],
 html.ext-hide-paa .MjjYud:has(div[jscontroller="Da4hkd"]) {
 	display: none !important;
 }
+
+/* 5. Hide AI Mode / Gemini left sidebar in search results */
+html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body:not(:has(#hplogo)) [data-below-delight]:not(:has(#search, #rso, #searchform)),
+html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body:not(:has(#hplogo)) .LZ2xrf,
+html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body:not(:has(#hplogo)) .X1pLC[data-lhsr]:not([data-hp]),
+html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body:not(:has(#hplogo)) .aim-lhs-panel-container {
+	display: none !important;
+}
+
+/* Undo expanded-sidebar left offset and sticky search header cutout */
+html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body.srp.K9MSg:not(.QjZ1Sd),
+html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body.srp.K9MSg:not(.QjZ1Sd) :is(.DZ13He, .I6JwNc, .OkHxFe.oJ8Mnb, .n1Kwqc, .oVRaIc, .uA7svf, .y4VEUd) {
+	padding-left: 0 !important;
+	transition: none !important;
+}
+
+html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body.srp.K9MSg:not(.QjZ1Sd) .CTOaxb:not([data-noroot] *) {
+	left: 0 !important;
+	transition: none !important;
+}
+
+html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body.srp.I4P0zd .CTOaxb.T9vfm {
+	border-image-source: none !important;
+}
+
+html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body.srp.I4P0zd .CTOaxb.T9vfm > #searchform {
+	background: var(--xhUGwc) !important;
+	pointer-events: auto !important;
+}
+
+html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body.srp.I4P0zd .CTOaxb.T9vfm > #searchform::before {
+	content: none !important;
+}
+
+/* Restore the standard search bar Google logo when the sidebar's G icon is hidden */
+html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body.srp:has([data-below-delight], .LZ2xrf, .X1pLC[data-lhsr], .aim-lhs-panel-container) #searchform .logo {
+	display: block !important;
+}
+
+/* Reclaim the 64px left rail gutter on medium viewports (500px-755.98px) */
+@container srp (min-width: 500px) and (max-width: 755.98px) {
+	html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body.srp.I4P0zd .YNk70c {
+		grid-template-columns: 4px repeat(12, 1fr) 4px;
+	}
+}
+
+@container srp (min-width: 684px) and (max-width: 755.98px) {
+	html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body.srp.I4P0zd .YNk70c {
+		grid-template-columns: minmax(4px, 8px) repeat(12, 43.3333333333px) minmax(4px, 8px);
+	}
+}
+
+@container srp (min-width: 692px) and (max-width: 755.98px) {
+	html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body.srp.I4P0zd .YNk70c {
+		grid-template-columns: minmax(0, 1fr) repeat(12, 36px) minmax(0, 1fr);
+	}
+}

@@ -8,6 +8,7 @@
 	const HIDE_OVERVIEW_CLASS = 'ext-hide-ai-overview';
 	const HIDE_TAB_CLASS = 'ext-hide-ai-tab';
 	const HIDE_BUTTONS_CLASS = 'ext-hide-ai-buttons';
+	const HIDE_SIDEBAR_CLASS = 'ext-hide-ai-sidebar';
 	const HIDE_PAA_CLASS = 'ext-hide-paa';
 	const AI_MODE_PAGE_CLASS = 'ext-ai-mode-page';
 
@@ -22,6 +23,7 @@
 		aiOverviewDisabled: true,
 		mode: 'hide',
 		aiButtonsHidden: true,
+		aiSidebarHidden: true,
 		peopleAlsoAskHidden: false
 	};
 
@@ -69,6 +71,7 @@
 		html.classList.toggle(HIDE_OVERVIEW_CLASS, settings.aiOverviewDisabled);
 		html.classList.toggle(HIDE_TAB_CLASS, settings.mode === 'hide');
 		html.classList.toggle(HIDE_BUTTONS_CLASS, settings.aiButtonsHidden);
+		html.classList.toggle(HIDE_SIDEBAR_CLASS, settings.aiSidebarHidden);
 		html.classList.toggle(HIDE_PAA_CLASS, settings.peopleAlsoAskHidden);
 		html.classList.toggle(AI_MODE_PAGE_CLASS, isAiModePage());
 	}
@@ -243,11 +246,27 @@
 		});
 	}
 
+	function processAiSidebar() {
+		if (!settings.aiSidebarHidden || isAiModePage() || document.getElementById('hplogo')) {
+			restoreAll('extHiddenSidebar');
+			return;
+		}
+
+		document.querySelectorAll(
+			'[data-below-delight], .LZ2xrf, .X1pLC[data-lhsr]:not([data-hp]), .aim-lhs-panel-container'
+		).forEach(el => {
+			if (!el.querySelector('#searchform, form[role="search"]')) {
+				hideElement(el, 'extHiddenSidebar');
+			}
+		});
+	}
+
 	function processGooglePage() {
 		document.documentElement.classList.toggle(AI_MODE_PAGE_CLASS, isAiModePage());
 		processAiTab();
 		processAiOverview();
 		processAiButtons();
+		processAiSidebar();
 	}
 
 	const observer = new MutationObserver(scheduleProcess);

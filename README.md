@@ -24,6 +24,8 @@ The extension is built using plain JavaScript and CSS; it runs at `document_star
   box are hidden without leaving a gap.
 - **Hide AI buttons** – removes the "AI Mode" button in the search bar, the AI shortcuts on the
   Google homepage ("Create images", "Ask about files", ...) and the "Ask Gemini" tab.
+- **Hide AI sidebar** – hides the left-hand AI Mode / Gemini sidebar on Google Search results while
+  preserving the standard Google logo and search layout.
 - **Hide "People also ask"** – optional, off by default.
 - **Hidden-item counter** – the popup shows how many AI Overviews and AI Mode tabs have been
   hidden. The counts are kept on your device only (`chrome.storage.local`).
@@ -72,6 +74,9 @@ You can change the following options:
 - **Hide AI Buttons** (on by default)
   - Hides the "AI Mode" button in the search bar, the AI shortcuts on the homepage and the
     "Ask Gemini" tab.
+
+- **Hide AI Sidebar** (on by default)
+  - Hides the left-hand AI Mode / Gemini sidebar in search results.
 
 - **Hide "People also ask"** (off by default)
   - Hides the "People also ask" question box in search results.

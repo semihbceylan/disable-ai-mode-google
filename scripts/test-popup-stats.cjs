@@ -27,6 +27,7 @@ function loadPopup(mode, totals = {}, statsFirst = false) {
 		querySelector: getElement
 	};
 	const settingsWrites = [];
+	const toggleWrites = [];
 	const localWrites = [];
 	let readSettings, readStats, changed;
 	vm.runInNewContext(source, {
@@ -40,7 +41,10 @@ function loadPopup(mode, totals = {}, statsFirst = false) {
 						callback({ ...defaults, mode });
 					};
 				},
-				set(items) { settingsWrites.push(items.mode); }
+				set(items) {
+					if ('mode' in items) settingsWrites.push(items.mode);
+					else toggleWrites.push({ ...items });
+				}
 			},
 			local: {
 				get(defaults, callback) { readStats = () => callback({ ...defaults, ...totals }); },
@@ -54,10 +58,16 @@ function loadPopup(mode, totals = {}, statsFirst = false) {
 	return {
 		stat: key => getElement(`stat-${key}`),
 		number: key => getElement(`#stat-${key} .stat-num`).textContent,
-		settingsWrites, localWrites,
+		toggle: id => getElement(id),
+		settingsWrites, toggleWrites, localWrites,
 		select(value) {
 			radios.forEach(radio => { radio.checked = radio.value === value; });
 			radios.find(radio => radio.checked).listeners.change({ target: { value } });
+		},
+		setToggle(id, checked) {
+			const el = getElement(id);
+			el.checked = checked;
+			el.listeners.change();
 		},
 		updateTotals(items) {
 			changed(Object.fromEntries(Object.entries(items).map(([key, value]) => [key, { newValue: value }])), 'local');
@@ -104,4 +114,15 @@ test('switching all modes preserves saved totals and updates received while hidd
 	}
 	assert.deepEqual(popup.settingsWrites, ['relocate', 'show', 'hide', 'show', 'relocate', 'hide']);
 	assert.deepEqual(popup.localWrites, []);
+});
+
+test('AI sidebar toggle defaults to enabled and persists changes', () => {
+	const popup = loadPopup('hide');
+	assert.equal(popup.toggle('ai-sidebar-toggle').checked, true);
+	popup.setToggle('ai-sidebar-toggle', false);
+	popup.setToggle('ai-sidebar-toggle', true);
+	assert.deepEqual(popup.toggleWrites, [
+		{ aiSidebarHidden: false },
+		{ aiSidebarHidden: true }
+	]);
 });
