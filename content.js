@@ -20,6 +20,7 @@
 
 	const DEFAULT_SETTINGS = {
 		aiOverviewDisabled: true,
+		preferWebResults: false,
 		mode: 'hide',
 		aiButtonsHidden: true,
 		peopleAlsoAskHidden: false
@@ -28,6 +29,7 @@
 	let settings = { ...DEFAULT_SETTINGS };
 	let tabPositionMarker = null;
 	let scheduled = false;
+	let redirectingToWeb = false;
 
 	// Running totals shown in the popup, kept on this device only (chrome.storage.local).
 	// Each kind is counted at most once per search page, since Google re-renders the
@@ -63,6 +65,22 @@
 		return new URLSearchParams(location.search).get('udm') === '50';
 	}
 
+	// Experimental: switch only ordinary "All" searches to Google's Web view.
+	// Leave explicit views (Images, Videos, AI Mode, etc.) and the homepage alone.
+	// This changes the results view, not Google's server-side AI processing.
+	function redirectToWebResults() {
+		if (!settings.preferWebResults) return false;
+		if (redirectingToWeb) return true;
+		const url = new URL(location.href);
+		const view = url.searchParams.get('udm');
+		if (url.pathname !== '/search' || !url.searchParams.get('q')?.trim() ||
+			url.searchParams.get('tbm') || (view && view !== '0')) return false;
+		url.searchParams.set('udm', '14');
+		redirectingToWeb = true;
+		location.replace(url.href);
+		return true;
+	}
+
 	// Rapid class application to documentElement (available at document_start)
 	function applyClasses() {
 		const html = document.documentElement;
@@ -76,6 +94,7 @@
 	function refreshSettings(callback) {
 		chrome.storage.sync.get(DEFAULT_SETTINGS, (items) => {
 			settings = items;
+			if (redirectToWebResults()) return;
 			applyClasses();
 			if (callback) callback();
 		});
@@ -244,6 +263,7 @@
 	}
 
 	function processGooglePage() {
+		if (redirectToWebResults()) return;
 		document.documentElement.classList.toggle(AI_MODE_PAGE_CLASS, isAiModePage());
 		processAiTab();
 		processAiOverview();
