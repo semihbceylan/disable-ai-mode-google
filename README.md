@@ -27,7 +27,7 @@ The extension is built using plain JavaScript and CSS; it runs at `document_star
 - **Hide AI sidebar** – hides the left-hand AI sidebar in search results
   and on the Google homepage.
 - **Hide "People also ask"** – optional, off by default.
-- **Use Web results** – optional, off by default. Redirects ordinary Google
+- **Use Web Results** – optional, off by default. Redirects ordinary Google
   searches to Web view (`udm=14`), independently of AI Overview hiding.
 - **Hidden-item counter** – the popup shows how many AI Overviews and AI Mode tabs have been
   hidden. The counts are kept on your device only (`chrome.storage.local`).
@@ -87,9 +87,9 @@ You can change the following options:
 
 If you open AI Mode yourself, it keeps working.
 
-### Use Web results
+### Use Web Results
 
-The separate **Use Web results** toggle switches ordinary "All" searches to Google's
+The separate **Use Web Results** toggle switches ordinary "All" searches to Google's
 Web view (`udm=14`). Enabling it also switches an already-open ordinary search page.
 Explicit views such as Images, Videos and AI Mode are left alone. The homepage is unchanged.
 Clicking Google's **All** tab still works: that search stays in All (in that tab, including its

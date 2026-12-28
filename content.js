@@ -110,7 +110,7 @@
 		}
 	}, true);
 
-	// Use Web results: switch only ordinary "All" searches to Google's Web view.
+	// Use Web Results: switch only ordinary "All" searches to Google's Web view.
 	// Leave explicit views (Images, Videos, AI Mode, etc.) and the homepage alone.
 	// This changes the results view, not Google's server-side AI processing.
 	function redirectToWebResults() {
@@ -288,7 +288,7 @@
 		webTabMarker = null;
 	}
 
-	// While Use Web results is on, keep Google's Web tab in view, left of All. Google puts it
+	// While Use Web Results is on, keep Google's Web tab in view, left of All. Google puts it
 	// near the end of the tabs, or inside the More menu.
 	function processWebTab() {
 		if (!settings.preferWebResults) {

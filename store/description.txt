@@ -18,7 +18,7 @@ The extension works automatically when you open Google Search and applies your s
 
 What's New in Version 2.2
 • Hides the AI sidebar on the left of search results and the Google homepage
-• New option: Use Web results, which opens searches in Google's links-only Web view
+• New option: Use Web Results, which opens searches in Google's links-only Web view
 • Hide AI Buttons now also hides the "+" menu and the new homepage AI shortcuts
 • "People also ask" is no longer hidden together with AI Overview
 

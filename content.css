@@ -151,7 +151,7 @@ html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body.srp.I4P0zd .CTOaxb.T9vfm > 
 	}
 }
 
-/* 6. While Use Web results sends a search to Web, don't show the All page underneath */
+/* 6. While Use Web Results sends a search to Web, don't show the All page underneath */
 html.ext-redirecting body {
 	visibility: hidden !important;
 }
