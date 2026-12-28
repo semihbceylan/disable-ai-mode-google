@@ -240,6 +240,9 @@
 
 		// Fallback for the search bar's AI Mode button if its markup changes
 		document.querySelectorAll('form[role="search"] button, form[role="search"] [role="button"]').forEach(btn => {
+			// The homepage button becomes the normal search arrow while typing, so an inline
+			// "display: none" would hide that too. content.css handles both of its states.
+			if (btn.matches('[jsname="Og0Znf"]')) return;
 			// innerText skips the <style> Google puts inside the button
 			if (btn.innerText.trim() === TARGET_TEXT) {
 				hideElement(btn, 'extHiddenButton');

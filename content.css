@@ -24,8 +24,12 @@ html.ext-hide-ai-tab div[role="listitem"]:has(a[href*="udm=50"]) {
 /* 3. Hide AI buttons: AI Mode button in the search bar, homepage AI shortcuts, Ask Gemini.
    Homepage shortcuts: 5 = Create images, 6 = Brainstorm, 7 = Ask about files (8 is I'm Feeling Lucky).
    The "+" menu (files, tools, model) shares its jsname with the More tab and the result filters,
-   so it is only matched inside the search form */
-html.ext-hide-ai-buttons:not(.ext-ai-mode-page) [jsname="B6rgad"],
+   so it is only matched inside the search form.
+   On the homepage the AI Mode button (Og0Znf, a toggle with aria-pressed) turns into the normal
+   search arrow once text is typed and loses aria-pressed; only the AI Mode icon (Evvtdf) next to
+   it is hidden then */
+html.ext-hide-ai-buttons:not(.ext-ai-mode-page) [jsname="B6rgad"]:not(:has([jsname="Og0Znf"]:not([aria-pressed]))),
+html.ext-hide-ai-buttons:not(.ext-ai-mode-page) [jsname="B6rgad"] [jsname="Evvtdf"],
 html.ext-hide-ai-buttons:not(.ext-ai-mode-page) [role="button"][data-azi="5"],
 html.ext-hide-ai-buttons:not(.ext-ai-mode-page) [role="button"][data-azi="6"],
 html.ext-hide-ai-buttons:not(.ext-ai-mode-page) [role="button"][data-azi="7"],

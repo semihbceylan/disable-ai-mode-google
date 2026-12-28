@@ -15,3 +15,13 @@ test('the "+" rule stays inside the search form, away from the More tab and resu
 	assert.equal(rules.length, 3);
 	for (const rule of rules) assert.match(rule, /^html\.ext-hide-ai-buttons:not\(\.ext-ai-mode-page\) form /);
 });
+
+test('the normal search arrow on the homepage stays visible while typing', () => {
+	const rules = css.split('\n').filter(line => line.startsWith('html') && line.includes('B6rgad'));
+	assert.deepEqual(rules.map(rule => rule.split(' ').slice(1).join(' ').replace(/,$/, '')), [
+		'[jsname="B6rgad"]:not(:has([jsname="Og0Znf"]:not([aria-pressed])))',
+		'[jsname="B6rgad"] [jsname="Evvtdf"]'
+	]);
+	const js = fs.readFileSync(path.join(__dirname, '../content.js'), 'utf8');
+	assert.match(js, /if \(btn\.matches\('\[jsname="Og0Znf"\]'\)\) return;/);
+});
