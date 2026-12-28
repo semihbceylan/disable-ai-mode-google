@@ -3,14 +3,16 @@ document.addEventListener('DOMContentLoaded', () => {
 	const toggles = {
 		aiOverviewDisabled: document.getElementById('ai-overview-toggle'),
 		aiButtonsHidden: document.getElementById('ai-buttons-toggle'),
-		peopleAlsoAskHidden: document.getElementById('paa-toggle')
+		peopleAlsoAskHidden: document.getElementById('paa-toggle'),
+		preferWebResults: document.getElementById('web-results-toggle')
 	};
 
 	chrome.storage.sync.get({
 		aiOverviewDisabled: true,
 		mode: 'hide',
 		aiButtonsHidden: true,
-		peopleAlsoAskHidden: false
+		peopleAlsoAskHidden: false,
+		preferWebResults: false
 	}, (items) => {
 		for (const [key, toggle] of Object.entries(toggles)) {
 			toggle.checked = items[key];

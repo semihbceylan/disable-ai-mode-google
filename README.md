@@ -25,6 +25,8 @@ The extension is built using plain JavaScript and CSS; it runs at `document_star
 - **Hide AI buttons** – removes the "AI Mode" and "+" buttons in the search bar, the AI shortcuts on the
   Google homepage ("Create images", "Ask about files", ...) and the "Ask Gemini" tab.
 - **Hide "People also ask"** – optional, off by default.
+- **Use Web results** – optional, off by default. Redirects ordinary Google
+  searches to Web view (`udm=14`), independently of AI Overview hiding.
 - **Hidden-item counter** – the popup shows how many AI Overviews and AI Mode tabs have been
   hidden. The counts are kept on your device only (`chrome.storage.local`).
 - **Works on every Google Search domain** and in every language.
@@ -77,6 +79,20 @@ You can change the following options:
   - Hides the "People also ask" question box in search results.
 
 If you open AI Mode yourself, it keeps working.
+
+### Use Web results
+
+The separate **Use Web results** toggle switches ordinary "All" searches to Google's
+Web view (`udm=14`). Enabling it also switches an already-open ordinary search page.
+Explicit views such as Images, Videos and AI Mode are left alone. The homepage is unchanged.
+Clicking Google's **All** tab still works: that search stays in All (in that tab, including its
+later pages) until you search for something else.
+
+Web view normally has no AI Overview, but some other rich results may also be unavailable.
+This is a results-view preference, **not a guarantee that Google does not use AI to process
+your query**. The initial search request may reach Google before the extension redirects it.
+The toggle is off by default and does not change the existing hiding settings. Turning it off
+stops future redirects; it does not switch existing Web results back to "All" automatically.
 
 At the bottom of the popup you can see how many AI Overviews and AI Mode tabs have been hidden
 (or moved) so far. Each kind is counted once per search page.

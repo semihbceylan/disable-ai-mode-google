@@ -24,6 +24,7 @@
 
 	const DEFAULT_SETTINGS = {
 		aiOverviewDisabled: true,
+		preferWebResults: false,
 		mode: 'hide',
 		aiButtonsHidden: true,
 		peopleAlsoAskHidden: false
@@ -32,6 +33,7 @@
 	let settings = { ...DEFAULT_SETTINGS };
 	let tabPositionMarker = null;
 	let scheduled = false;
+	let redirectingToWeb = false;
 
 	// Running totals shown in the popup, kept on this device only (chrome.storage.local).
 	// Each kind is counted at most once per search page, since Google re-renders the
@@ -67,6 +69,58 @@
 		return new URLSearchParams(location.search).get('udm') === '50';
 	}
 
+	// Remembers, for this tab only, the search the user switched back to the All tab for
+	const ALL_VIEW_KEY = 'extAllViewQuery';
+
+	function isAllView(params) {
+		const view = params.get('udm');
+		return !params.get('tbm') && (!view || view === '0');
+	}
+
+	function keepsAllView(query) {
+		try {
+			return sessionStorage.getItem(ALL_VIEW_KEY) === query;
+		} catch {
+			return false;
+		}
+	}
+
+	// Google's All tab links to a plain search with no view, so without this a click on it
+	// would be sent straight back to Web. Clicking All for the current search keeps that
+	// search (and its later pages) in All; a new search goes to Web again.
+	document.addEventListener('click', (event) => {
+		if (!settings.preferWebResults) return;
+		const link = event.target?.closest?.('a[href]');
+		if (!link) return;
+		const target = new URL(link.href, location.href);
+		const current = new URLSearchParams(location.search);
+		const query = target.searchParams.get('q');
+		if (target.hostname !== location.hostname || target.pathname !== '/search' ||
+			!query || query !== current.get('q') || isAllView(current) ||
+			!isAllView(target.searchParams)) return;
+		try {
+			sessionStorage.setItem(ALL_VIEW_KEY, query);
+		} catch {
+			// Storage is blocked for this site, so the All tab goes back to Web as before
+		}
+	}, true);
+
+	// Experimental: switch only ordinary "All" searches to Google's Web view.
+	// Leave explicit views (Images, Videos, AI Mode, etc.) and the homepage alone.
+	// This changes the results view, not Google's server-side AI processing.
+	function redirectToWebResults() {
+		if (!settings.preferWebResults) return false;
+		if (redirectingToWeb) return true;
+		const url = new URL(location.href);
+		const query = url.searchParams.get('q');
+		if (url.pathname !== '/search' || !query?.trim() ||
+			!isAllView(url.searchParams) || keepsAllView(query)) return false;
+		url.searchParams.set('udm', '14');
+		redirectingToWeb = true;
+		location.replace(url.href);
+		return true;
+	}
+
 	// Rapid class application to documentElement (available at document_start)
 	function applyClasses() {
 		const html = document.documentElement;
@@ -80,6 +134,7 @@
 	function refreshSettings(callback) {
 		chrome.storage.sync.get(DEFAULT_SETTINGS, (items) => {
 			settings = items;
+			if (redirectToWebResults()) return;
 			applyClasses();
 			if (callback) callback();
 		});
@@ -251,6 +306,7 @@
 	}
 
 	function processGooglePage() {
+		if (redirectToWebResults()) return;
 		document.documentElement.classList.toggle(AI_MODE_PAGE_CLASS, isAiModePage());
 		processAiTab();
 		processAiOverview();
