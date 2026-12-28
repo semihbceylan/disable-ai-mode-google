@@ -6,7 +6,8 @@ const { test } = require('node:test');
 
 const source = fs.readFileSync(path.join(__dirname, '../content.js'), 'utf8');
 
-function loadPage(href, enabled = false) {
+function loadPage(href, enabled = false, session = new Map()) {
+	let onClick;
 	const redirects = [];
 	const frames = [];
 	let onSettingsChanged;
@@ -15,6 +16,7 @@ function loadPage(href, enabled = false) {
 	const stored = { preferWebResults: enabled };
 	const location = {
 		get href() { return href; },
+		get hostname() { return new URL(href).hostname; },
 		get pathname() { return new URL(href).pathname; },
 		get search() { return new URL(href).search; },
 		replace(url) { redirects.push(url); }
@@ -23,10 +25,14 @@ function loadPage(href, enabled = false) {
 		documentElement: { classList: { toggle() {} } },
 		querySelector: () => null,
 		querySelectorAll: () => [],
-		addEventListener() {}
+		addEventListener(type, callback) { if (type === 'click') onClick = callback; }
+	};
+	const sessionStorage = {
+		getItem: key => session.has(key) ? session.get(key) : null,
+		setItem: (key, value) => session.set(key, String(value))
 	};
 	vm.runInNewContext(source, {
-		URL, URLSearchParams, location, document,
+		URL, URLSearchParams, location, document, sessionStorage,
 		window: { addEventListener() {} },
 		requestAnimationFrame: callback => frames.push(callback),
 		MutationObserver: class {
@@ -49,6 +55,13 @@ function loadPage(href, enabled = false) {
 			readSettings();
 		},
 		navigate(url) { href = url; onMutation(); },
+		// Clicks a link and then loads its page in the same tab, as Google's tabs do
+		follow(url) {
+			onClick?.({ target: { closest: () => ({ href: url }) } });
+			const next = loadPage(url, stored.preferWebResults, session);
+			next.flush();
+			return next;
+		},
 		flush() { while (frames.length) frames.shift()(); }
 	};
 }
@@ -110,4 +123,35 @@ test('same-document searches are checked on DOM updates', () => {
 	page.navigate('https://www.google.com/search?q=next');
 	page.flush();
 	assert.deepEqual(page.redirects, ['https://www.google.com/search?q=next&udm=14']);
+});
+
+const SEARCH = 'https://www.google.com/search?q=';
+
+test('the All tab works from Web results, including its later pages', () => {
+	const all = loadPage(`${SEARCH}test&udm=14`, true).follow(`${SEARCH}test&source=lnms`);
+	assert.deepEqual(all.redirects, []);
+	assert.deepEqual(all.follow(`${SEARCH}test&start=10`).redirects, []);
+});
+
+test('the All tab works from Images, Videos and News', () => {
+	for (const view of ['udm=2', 'udm=7', 'tbm=nws']) {
+		const all = loadPage(`${SEARCH}test&${view}`, true).follow(`${SEARCH}test`);
+		assert.deepEqual(all.redirects, [], view);
+	}
+});
+
+test('after choosing All, a new search goes to Web again', () => {
+	const all = loadPage(`${SEARCH}test&udm=14`, true).follow(`${SEARCH}test`);
+	assert.deepEqual(all.follow(`${SEARCH}other`).redirects, [`${SEARCH}other&udm=14`]);
+});
+
+test('links to a different search, such as spelling fixes, stay in Web', () => {
+	const fixed = loadPage(`${SEARCH}tset&udm=14`, true).follow(`${SEARCH}test`);
+	assert.deepEqual(fixed.redirects, [`${SEARCH}test&udm=14`]);
+});
+
+test('with the setting off, clicks are not remembered', () => {
+	const session = new Map();
+	loadPage(`${SEARCH}test&udm=14`, false, session).follow(`${SEARCH}test`);
+	assert.equal(session.size, 0);
 });

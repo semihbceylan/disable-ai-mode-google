@@ -65,6 +65,42 @@
 		return new URLSearchParams(location.search).get('udm') === '50';
 	}
 
+	// Remembers, for this tab only, the search the user switched back to the All tab for
+	const ALL_VIEW_KEY = 'extAllViewQuery';
+
+	function isAllView(params) {
+		const view = params.get('udm');
+		return !params.get('tbm') && (!view || view === '0');
+	}
+
+	function keepsAllView(query) {
+		try {
+			return sessionStorage.getItem(ALL_VIEW_KEY) === query;
+		} catch {
+			return false;
+		}
+	}
+
+	// Google's All tab links to a plain search with no view, so without this a click on it
+	// would be sent straight back to Web. Clicking All for the current search keeps that
+	// search (and its later pages) in All; a new search goes to Web again.
+	document.addEventListener('click', (event) => {
+		if (!settings.preferWebResults) return;
+		const link = event.target?.closest?.('a[href]');
+		if (!link) return;
+		const target = new URL(link.href, location.href);
+		const current = new URLSearchParams(location.search);
+		const query = target.searchParams.get('q');
+		if (target.hostname !== location.hostname || target.pathname !== '/search' ||
+			!query || query !== current.get('q') || isAllView(current) ||
+			!isAllView(target.searchParams)) return;
+		try {
+			sessionStorage.setItem(ALL_VIEW_KEY, query);
+		} catch {
+			// Storage is blocked for this site, so the All tab goes back to Web as before
+		}
+	}, true);
+
 	// Experimental: switch only ordinary "All" searches to Google's Web view.
 	// Leave explicit views (Images, Videos, AI Mode, etc.) and the homepage alone.
 	// This changes the results view, not Google's server-side AI processing.
@@ -72,9 +108,9 @@
 		if (!settings.preferWebResults) return false;
 		if (redirectingToWeb) return true;
 		const url = new URL(location.href);
-		const view = url.searchParams.get('udm');
-		if (url.pathname !== '/search' || !url.searchParams.get('q')?.trim() ||
-			url.searchParams.get('tbm') || (view && view !== '0')) return false;
+		const query = url.searchParams.get('q');
+		if (url.pathname !== '/search' || !query?.trim() ||
+			!isAllView(url.searchParams) || keepsAllView(query)) return false;
 		url.searchParams.set('udm', '14');
 		redirectingToWeb = true;
 		location.replace(url.href);
