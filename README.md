@@ -92,7 +92,8 @@ The separate **Use Web results** toggle switches ordinary "All" searches to Goog
 Web view (`udm=14`). Enabling it also switches an already-open ordinary search page.
 Explicit views such as Images, Videos and AI Mode are left alone. The homepage is unchanged.
 Clicking Google's **All** tab still works: that search stays in All (in that tab, including its
-later pages) until you search for something else.
+later pages) until you search for something else. While the setting is on, the **Web** tab is
+shown to the left of All.
 
 Web view normally has no AI Overview, but some other rich results may also be unavailable.
 This is a results-view preference, **not a guarantee that Google does not use AI to process

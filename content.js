@@ -11,6 +11,7 @@
 	const HIDE_SIDEBAR_CLASS = 'ext-hide-ai-sidebar';
 	const HIDE_PAA_CLASS = 'ext-hide-paa';
 	const AI_MODE_PAGE_CLASS = 'ext-ai-mode-page';
+	const REDIRECTING_CLASS = 'ext-redirecting';
 
 	// "People also ask" answers reuse the AI Overview markup. They only open when clicked and
 	// have their own setting, so the AI Overview setting must leave them alone.
@@ -36,6 +37,8 @@
 	let tabPositionMarker = null;
 	let scheduled = false;
 	let redirectingToWeb = false;
+	let settingsLoaded = false;
+	let webTabMarker = null;
 
 	// Running totals shown in the popup, kept on this device only (chrome.storage.local).
 	// Each kind is counted at most once per search page, since Google re-renders the
@@ -111,7 +114,8 @@
 	// Leave explicit views (Images, Videos, AI Mode, etc.) and the homepage alone.
 	// This changes the results view, not Google's server-side AI processing.
 	function redirectToWebResults() {
-		if (!settings.preferWebResults) return false;
+		// The cached copy may be out of date, so never redirect because of it
+		if (!settingsLoaded || !settings.preferWebResults) return false;
 		if (redirectingToWeb) return true;
 		const url = new URL(location.href);
 		const query = url.searchParams.get('q');
@@ -119,6 +123,9 @@
 			!isAllView(url.searchParams) || keepsAllView(query)) return false;
 		url.searchParams.set('udm', '14');
 		redirectingToWeb = true;
+		// Don't flash the All page while Web loads; show it again if Web never arrives
+		document.documentElement.classList.toggle(REDIRECTING_CLASS, true);
+		setTimeout(() => document.documentElement.classList.toggle(REDIRECTING_CLASS, false), 4000);
 		location.replace(url.href);
 		return true;
 	}
@@ -134,11 +141,36 @@
 		html.classList.toggle(AI_MODE_PAGE_CLASS, isAiModePage());
 	}
 
+	// chrome.storage answers a moment after the page starts drawing. A copy in the site's own
+	// storage can be read at once, so hidden elements don't flash before the real answer.
+	const SETTINGS_CACHE_KEY = 'extSettings';
+
+	function applyCachedSettings() {
+		try {
+			const cached = JSON.parse(localStorage.getItem(SETTINGS_CACHE_KEY));
+			if (!cached) return;
+			settings = { ...DEFAULT_SETTINGS, ...cached };
+			applyClasses();
+		} catch {
+			// No usable copy: wait for chrome.storage
+		}
+	}
+
+	function cacheSettings() {
+		try {
+			localStorage.setItem(SETTINGS_CACHE_KEY, JSON.stringify(settings));
+		} catch {
+			// Storage is blocked for this site
+		}
+	}
+
 	function refreshSettings(callback) {
 		chrome.storage.sync.get(DEFAULT_SETTINGS, (items) => {
 			settings = items;
-			if (redirectToWebResults()) return;
+			settingsLoaded = true;
+			cacheSettings();
 			applyClasses();
+			if (redirectToWebResults()) return;
 			if (callback) callback();
 		});
 	}
@@ -193,6 +225,7 @@
 		document.querySelectorAll(`[${attr}="true"]`).forEach(el => restoreElement(el, key));
 	}
 
+	applyCachedSettings();
 	refreshSettings(scheduleProcess);
 
 	chrome.storage.onChanged.addListener((changes, area) => {
@@ -239,6 +272,75 @@
 				tabPositionMarker = null;
 			}
 		}
+	}
+
+	function isWebView(params) {
+		return ['14', 'web'].includes(params.get('udm'));
+	}
+
+	function restoreWebTab() {
+		document.querySelectorAll('[data-ext-web-tab="added"]').forEach(tab => tab.remove());
+		const moved = document.querySelector('[data-ext-web-tab="moved"]');
+		if (moved) {
+			if (webTabMarker && webTabMarker.isConnected) webTabMarker.replaceWith(moved);
+			delete moved.dataset.extWebTab;
+		}
+		webTabMarker = null;
+	}
+
+	// While Use Web results is on, keep Google's Web tab in view, left of All. Google puts it
+	// near the end of the tabs, or inside the More menu.
+	function processWebTab() {
+		if (!settings.preferWebResults) {
+			restoreWebTab();
+			return;
+		}
+		const current = new URLSearchParams(location.search);
+		const params = link => new URL(link.href, location.href).searchParams;
+		const list = document.querySelector('[role="navigation"] [role="list"]');
+		if (location.pathname !== '/search' || !list || isAiModePage()) return;
+
+		const tabs = Array.from(list.children).filter(el => el.matches('[role="listitem"]') && !el.dataset.extWebTab);
+		const selected = tabs.find(tab => tab.querySelector('[aria-current="page"]'));
+		const linkOf = tab => tab.querySelector('a[href]');
+		const all = isAllView(current) ? selected : tabs.find(tab => {
+			const link = linkOf(tab);
+			return link && new URL(link.href, location.href).pathname === '/search' && isAllView(params(link));
+		});
+		if (!all || list.querySelector('[data-ext-web-tab]')) return;
+
+		const web = isWebView(current) ? selected : tabs.find(tab => linkOf(tab) && isWebView(params(linkOf(tab))));
+		if (web) {
+			webTabMarker = document.createComment('ext-web-tab-position');
+			web.before(webTabMarker);
+			web.dataset.extWebTab = 'moved';
+			all.before(web);
+			return;
+		}
+
+		// Not among the tabs: add one that looks like its neighbours. "uds" marks filter chips.
+		const template = tabs.find(tab => tab !== all && linkOf(tab) && params(linkOf(tab)).get('udm') !== '50' &&
+			new URL(linkOf(tab).href, location.href).pathname === '/search');
+		if (!template) return;
+		const menuLink = Array.from(document.querySelectorAll('[role="navigation"] a[href*="udm="]'))
+			.find(link => isWebView(params(link)) && !params(link).get('uds'));
+		const added = template.cloneNode(true);
+		const link = linkOf(added);
+		for (const el of [added, ...added.querySelectorAll('*')]) {
+			for (const name of ['jsname', 'jsaction', 'jscontroller', 'data-ved', 'data-hveid', 'ping', 'id']) {
+				el.removeAttribute(name);
+			}
+		}
+		const url = new URL('/search', location.href);
+		url.searchParams.set('q', current.get('q') || '');
+		if (current.get('hl')) url.searchParams.set('hl', current.get('hl'));
+		url.searchParams.set('udm', '14');
+		link.href = url.href;
+		const label = Array.from(link.querySelectorAll('*')).find(el => !el.children.length && el.textContent.trim());
+		if (!label) return;
+		label.textContent = (menuLink && menuLink.textContent.trim()) || 'Web';
+		added.dataset.extWebTab = 'added';
+		all.before(added);
 	}
 
 	function processAiOverview() {
@@ -312,6 +414,7 @@
 		if (redirectToWebResults()) return;
 		document.documentElement.classList.toggle(AI_MODE_PAGE_CLASS, isAiModePage());
 		processAiTab();
+		processWebTab();
 		processAiOverview();
 		processAiButtons();
 	}

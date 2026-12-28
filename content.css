@@ -150,3 +150,8 @@ html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body.srp.I4P0zd .CTOaxb.T9vfm > 
 		grid-template-columns: minmax(0, 1fr) repeat(12, 36px) minmax(0, 1fr);
 	}
 }
+
+/* 6. While Use Web results sends a search to Web, don't show the All page underneath */
+html.ext-redirecting body {
+	visibility: hidden !important;
+}
