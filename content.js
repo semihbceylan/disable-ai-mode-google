@@ -28,7 +28,7 @@
 		preferWebResults: false,
 		mode: 'hide',
 		aiButtonsHidden: true,
-		aiSidebarHidden: true,
+		aiSidebarHidden: false,
 		peopleAlsoAskHidden: false
 	};
 
@@ -107,7 +107,7 @@
 		}
 	}, true);
 
-	// Experimental: switch only ordinary "All" searches to Google's Web view.
+	// Use Web results: switch only ordinary "All" searches to Google's Web view.
 	// Leave explicit views (Images, Videos, AI Mode, etc.) and the homepage alone.
 	// This changes the results view, not Google's server-side AI processing.
 	function redirectToWebResults() {
@@ -308,28 +308,12 @@
 		});
 	}
 
-	function processAiSidebar() {
-		if (!settings.aiSidebarHidden || isAiModePage() || document.getElementById('hplogo')) {
-			restoreAll('extHiddenSidebar');
-			return;
-		}
-
-		document.querySelectorAll(
-			'[data-below-delight], .LZ2xrf, .X1pLC[data-lhsr]:not([data-hp]), .aim-lhs-panel-container'
-		).forEach(el => {
-			if (!el.querySelector('#searchform, form[role="search"]')) {
-				hideElement(el, 'extHiddenSidebar');
-			}
-		});
-	}
-
 	function processGooglePage() {
 		if (redirectToWebResults()) return;
 		document.documentElement.classList.toggle(AI_MODE_PAGE_CLASS, isAiModePage());
 		processAiTab();
 		processAiOverview();
 		processAiButtons();
-		processAiSidebar();
 	}
 
 	const observer = new MutationObserver(scheduleProcess);

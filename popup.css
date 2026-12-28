@@ -180,7 +180,7 @@ h1 {
 	margin: 0;
 }
 
-.experimental-setting {
+.separate-setting {
 	gap: 12px;
 	border-top: 1px solid var(--border-color);
 	padding-top: 12px;

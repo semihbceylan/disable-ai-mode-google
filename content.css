@@ -74,12 +74,16 @@ html.ext-hide-paa .MjjYud:has(div[jscontroller="Da4hkd"]) {
 	display: none !important;
 }
 
-/* 5. Hide AI Mode / Gemini left sidebar in search results */
-html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body:not(:has(#hplogo)) [data-below-delight]:not(:has(#search, #rso, #searchform)),
-html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body:not(:has(#hplogo)) .LZ2xrf,
-html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body:not(:has(#hplogo)) .X1pLC[data-lhsr]:not([data-hp]),
-html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body:not(:has(#hplogo)) .aim-lhs-panel-container {
+/* 5. Hide AI sidebar: the left rail (X1pLC) and its "G" logo (LZ2xrf) on results and the homepage */
+html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) .X1pLC,
+html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) .LZ2xrf,
+html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) .aim-lhs-panel-container {
 	display: none !important;
+}
+
+/* The homepage leaves a 64px margin for the rail */
+html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) [jsname="dtlGSb"]:has(.X1pLC[data-hp]) {
+	margin-left: 0 !important;
 }
 
 /* Undo expanded-sidebar left offset and sticky search header cutout */
@@ -107,9 +111,25 @@ html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body.srp.I4P0zd .CTOaxb.T9vfm > 
 	content: none !important;
 }
 
-/* Restore the standard search bar Google logo when the sidebar's G icon is hidden */
-html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body.srp:has([data-below-delight], .LZ2xrf, .X1pLC[data-lhsr], .aim-lhs-panel-container) #searchform .logo {
-	display: block !important;
+/* Bring back the search bar logo and the room Google leaves for it on pages without the sidebar.
+   Below 980px Google's own logo is cut off at the edge of the window, so it stays hidden */
+@media (min-width: 980px) {
+	html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body.srp:has(.X1pLC[data-lhsr]) #searchform .logo {
+		display: block !important;
+	}
+}
+
+@media (min-width: 980px) and (max-width: 1460px) {
+	html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body.srp:has(.X1pLC[data-lhsr]) #searchform .A8SBwf {
+		margin-left: 136px !important;
+		width: calc(100% - 136px) !important;
+	}
+}
+
+@media (min-width: 1461px) {
+	html.ext-hide-ai-sidebar:not(.ext-ai-mode-page) body.srp:has(.X1pLC[data-lhsr]) #searchform .A8SBwf {
+		margin-left: -20px !important;
+	}
 }
 
 /* Reclaim the 64px left rail gutter on medium viewports (500px-755.98px) */
