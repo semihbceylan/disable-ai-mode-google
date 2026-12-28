@@ -11,12 +11,16 @@
 	const HIDE_PAA_CLASS = 'ext-hide-paa';
 	const AI_MODE_PAGE_CLASS = 'ext-ai-mode-page';
 
+	// "People also ask" answers reuse the AI Overview markup. They only open when clicked and
+	// have their own setting, so the AI Overview setting must leave them alone.
+	const PAA_SELECTOR = 'div[jscontroller="Da4hkd"]';
+
 	const AI_OVERVIEW_SELECTORS = [
 		'div[jsname="GZ6pId"]',
 		'div[jsname="ZLxsqf"]',
 		'div[data-query-type="SGE"]',
 		'div[id^="arc-sge"]'
-	].join(', ');
+	].map(selector => `${selector}:not(${PAA_SELECTOR} *)`).join(', ');
 
 	const DEFAULT_SETTINGS = {
 		aiOverviewDisabled: true,
@@ -190,7 +194,7 @@
 		overviews.forEach(el => {
 			// .MjjYud is usually a safe result block container.
 			const parent = el.closest('.MjjYud');
-			if (parent && !containsResults(parent)) {
+			if (parent && !containsResults(parent) && !parent.querySelector(PAA_SELECTOR)) {
 				hideElement(parent, 'extHidden');
 			} else {
 				hideElement(el, 'extHidden');

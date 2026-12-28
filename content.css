@@ -2,15 +2,16 @@
 /* These classes are applied to the <html> tag ASAP by the content script */
 /* ext-ai-mode-page is set while the user is on the AI Mode page itself, so it keeps working */
 
-/* 1. Hide AI Overview box (including its "Ask anything" follow-up box) */
-html.ext-hide-ai-overview:not(.ext-ai-mode-page) div[jsname="ZLxsqf"],
-html.ext-hide-ai-overview:not(.ext-ai-mode-page) div[jsname="GZ6pId"],
-html.ext-hide-ai-overview:not(.ext-ai-mode-page) div[data-query-type="SGE"],
-html.ext-hide-ai-overview:not(.ext-ai-mode-page) div[id^="arc-sge"],
+/* 1. Hide AI Overview box (including its "Ask anything" follow-up box).
+   "People also ask" answers reuse the same markup, so they are left out */
+html.ext-hide-ai-overview:not(.ext-ai-mode-page) div[jsname="ZLxsqf"]:not(div[jscontroller="Da4hkd"] *),
+html.ext-hide-ai-overview:not(.ext-ai-mode-page) div[jsname="GZ6pId"]:not(div[jscontroller="Da4hkd"] *),
+html.ext-hide-ai-overview:not(.ext-ai-mode-page) div[data-query-type="SGE"]:not(div[jscontroller="Da4hkd"] *),
+html.ext-hide-ai-overview:not(.ext-ai-mode-page) div[id^="arc-sge"]:not(div[jscontroller="Da4hkd"] *),
 html.ext-hide-ai-overview:not(.ext-ai-mode-page) [data-xid="aim-mars-input-plate"],
-html.ext-hide-ai-overview:not(.ext-ai-mode-page) #rcnt > div:has(div[jsname="ZLxsqf"]):not(:has(#search, #fprs)),
-html.ext-hide-ai-overview:not(.ext-ai-mode-page) #rcnt > div > div:has(div[jsname="ZLxsqf"]):not(:has(#search, #fprs)),
-html.ext-hide-ai-overview:not(.ext-ai-mode-page) .MjjYud:has(div[jsname="GZ6pId"]) {
+html.ext-hide-ai-overview:not(.ext-ai-mode-page) #rcnt > div:has(div[jsname="ZLxsqf"]:not(div[jscontroller="Da4hkd"] *)):not(:has(#search, #fprs)),
+html.ext-hide-ai-overview:not(.ext-ai-mode-page) #rcnt > div > div:has(div[jsname="ZLxsqf"]:not(div[jscontroller="Da4hkd"] *)):not(:has(#search, #fprs)),
+html.ext-hide-ai-overview:not(.ext-ai-mode-page) .MjjYud:has(div[jsname="GZ6pId"]:not(div[jscontroller="Da4hkd"] *)):not(:has(div[jscontroller="Da4hkd"])) {
 	display: none !important;
 }
 
