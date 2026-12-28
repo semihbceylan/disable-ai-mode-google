@@ -40,6 +40,13 @@ html.ext-hide-ai-buttons div[role="listitem"]:has(a[href*="gemini.google"]) {
 	display: none !important;
 }
 
+/* Show the search arrow at once: Google fades the "AI Mode" label into it, which flashes the label */
+html.ext-hide-ai-buttons:not(.ext-ai-mode-page) [jsname="Og0Znf"],
+html.ext-hide-ai-buttons:not(.ext-ai-mode-page) [jsname="Og0Znf"] * {
+	transition: none !important;
+	animation: none !important;
+}
+
 /* Put the plain search icon where the "+" was, as Google shows it when signed out */
 html.ext-hide-ai-buttons:not(.ext-ai-mode-page) form [jsname="rfVbKf"]:has([jsname="oYxtQd"][aria-controls]:not([aria-haspopup])) {
 	position: relative !important;
