@@ -12,6 +12,6 @@ test('homepage AI shortcuts are hidden, "I\'m Feeling Lucky" is not', () => {
 
 test('the "+" rule stays inside the search form, away from the More tab and result filters', () => {
 	const rules = css.split('\n').filter(line => line.startsWith('html') && line.includes('oYxtQd'));
-	assert.equal(rules.length, 2);
+	assert.equal(rules.length, 3);
 	for (const rule of rules) assert.match(rule, /^html\.ext-hide-ai-buttons:not\(\.ext-ai-mode-page\) form /);
 });
