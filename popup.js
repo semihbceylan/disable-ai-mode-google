@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	const toggles = {
 		aiOverviewDisabled: document.getElementById('ai-overview-toggle'),
 		aiButtonsHidden: document.getElementById('ai-buttons-toggle'),
+		aiSidebarHidden: document.getElementById('ai-sidebar-toggle'),
 		peopleAlsoAskHidden: document.getElementById('paa-toggle'),
 		preferWebResults: document.getElementById('web-results-toggle')
 	};
@@ -11,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		aiOverviewDisabled: true,
 		mode: 'hide',
 		aiButtonsHidden: true,
+		aiSidebarHidden: true,
 		peopleAlsoAskHidden: false,
 		preferWebResults: false
 	}, (items) => {
