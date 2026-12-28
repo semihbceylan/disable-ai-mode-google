@@ -22,7 +22,7 @@ The extension is built using plain JavaScript and CSS; it runs at `document_star
   completely or moved to the end of the navigation bar.
 - **Disable AI Overview cards** – generative AI answer summaries and their "Ask anything" follow-up
   box are hidden without leaving a gap.
-- **Hide AI buttons** – removes the "AI Mode" button in the search bar, the AI shortcuts on the
+- **Hide AI buttons** – removes the "AI Mode" and "+" buttons in the search bar, the AI shortcuts on the
   Google homepage ("Create images", "Ask about files", ...) and the "Ask Gemini" tab.
 - **Hide "People also ask"** – optional, off by default.
 - **Hidden-item counter** – the popup shows how many AI Overviews and AI Mode tabs have been
@@ -70,7 +70,7 @@ You can change the following options:
   - When checked, blocks generative AI answer boxes from appearing in search results.
 
 - **Hide AI Buttons** (on by default)
-  - Hides the "AI Mode" button in the search bar, the AI shortcuts on the homepage and the
+  - Hides the "AI Mode" and "+" buttons in the search bar, the AI shortcuts on the homepage and the
     "Ask Gemini" tab.
 
 - **Hide "People also ask"** (off by default)

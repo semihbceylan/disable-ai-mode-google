@@ -21,13 +21,27 @@ html.ext-hide-ai-tab div[role="listitem"]:has(a[href*="udm=50"]) {
 	display: none !important;
 }
 
-/* 3. Hide AI buttons: AI Mode button in the search bar, homepage AI shortcuts, Ask Gemini */
+/* 3. Hide AI buttons: AI Mode button in the search bar, homepage AI shortcuts, Ask Gemini.
+   Homepage shortcuts: 5 = Create images, 6 = Brainstorm, 7 = Ask about files (8 is I'm Feeling Lucky).
+   The "+" menu (files, tools, model) shares its jsname with the More tab and the result filters,
+   so it is only matched inside the search form */
 html.ext-hide-ai-buttons:not(.ext-ai-mode-page) [jsname="B6rgad"],
-html.ext-hide-ai-buttons:not(.ext-ai-mode-page) [role="button"][jsname="pLYtdd"][data-azi="5"],
+html.ext-hide-ai-buttons:not(.ext-ai-mode-page) [role="button"][data-azi="5"],
+html.ext-hide-ai-buttons:not(.ext-ai-mode-page) [role="button"][data-azi="6"],
+html.ext-hide-ai-buttons:not(.ext-ai-mode-page) [role="button"][data-azi="7"],
+html.ext-hide-ai-buttons:not(.ext-ai-mode-page) form [jsname="oYxtQd"][aria-controls]:not([aria-haspopup]),
 html.ext-hide-ai-buttons div.jLddNe[data-azi]:not(.lsjMhf),
 html.ext-hide-ai-buttons [role="navigation"] a[href*="gemini.google"],
 html.ext-hide-ai-buttons div[role="listitem"]:has(a[href*="gemini.google"]) {
 	display: none !important;
+}
+
+/* Keep a small gap where the "+" was, so the search text does not touch the edge of the box */
+html.ext-hide-ai-buttons:not(.ext-ai-mode-page) form [jsname="rfVbKf"]:has([jsname="oYxtQd"][aria-controls]:not([aria-haspopup])) {
+	box-sizing: border-box !important;
+	width: 18px !important;
+	min-width: 18px !important;
+	overflow: hidden !important;
 }
 
 /* 4. Hide People also ask */
