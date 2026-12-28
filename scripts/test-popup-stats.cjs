@@ -116,9 +116,9 @@ test('switching all modes preserves saved totals and updates received while hidd
 	assert.deepEqual(popup.localWrites, []);
 });
 
-test('AI sidebar toggle is off by default and persists changes', () => {
+test('AI sidebar toggle is on by default and persists changes', () => {
 	const popup = loadPopup('hide');
-	assert.equal(popup.toggle('ai-sidebar-toggle').checked, false);
+	assert.equal(popup.toggle('ai-sidebar-toggle').checked, true);
 	popup.setToggle('ai-sidebar-toggle', true);
 	popup.setToggle('ai-sidebar-toggle', false);
 	assert.deepEqual(popup.toggleWrites, [

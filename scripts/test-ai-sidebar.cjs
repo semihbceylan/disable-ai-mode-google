@@ -5,10 +5,10 @@ const { test } = require('node:test');
 
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
-test('Hide AI Sidebar is off by default everywhere', () => {
-	assert.match(read('content.js'), /aiSidebarHidden: false/);
-	assert.match(read('popup.js'), /aiSidebarHidden: false/);
-	assert.match(read('popup.html'), /<input type="checkbox" id="ai-sidebar-toggle">/);
+test('Hide AI Sidebar is on by default everywhere', () => {
+	assert.match(read('content.js'), /aiSidebarHidden: true/);
+	assert.match(read('popup.js'), /aiSidebarHidden: true/);
+	assert.match(read('popup.html'), /<input type="checkbox" id="ai-sidebar-toggle" checked>/);
 });
 
 test('every sidebar rule needs the setting and leaves the AI Mode page alone', () => {

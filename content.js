@@ -29,7 +29,7 @@
 		preferWebResults: false,
 		mode: 'hide',
 		aiButtonsHidden: true,
-		aiSidebarHidden: false,
+		aiSidebarHidden: true,
 		peopleAlsoAskHidden: false
 	};
 

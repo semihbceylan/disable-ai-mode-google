@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		aiOverviewDisabled: true,
 		mode: 'hide',
 		aiButtonsHidden: true,
-		aiSidebarHidden: false,
+		aiSidebarHidden: true,
 		peopleAlsoAskHidden: false,
 		preferWebResults: false
 	}, (items) => {

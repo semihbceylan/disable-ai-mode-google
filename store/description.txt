@@ -7,7 +7,7 @@ Features
 • Hide Google AI Overview from search results
 • Hide AI buttons and shortcuts
 • Optionally hide the "People also ask" section
-• Optionally hide the AI sidebar
+• Hide the AI sidebar
 • Optionally open searches in Google's Web view
 • See how many AI Overviews and AI Mode tabs have been hidden
 • Works across Google Search domains worldwide
@@ -17,7 +17,7 @@ Features
 The extension works automatically when you open Google Search and applies your selected settings immediately.
 
 What's New in Version 2.2
-• New option: hide the AI sidebar on the left of search results and the Google homepage
+• Hides the AI sidebar on the left of search results and the Google homepage
 • New option: Use Web results, which opens searches in Google's links-only Web view
 • Hide AI Buttons now also hides the "+" menu and the new homepage AI shortcuts
 • "People also ask" is no longer hidden together with AI Overview
