@@ -7,6 +7,8 @@ Features
 • Hide Google AI Overview from search results
 • Hide AI buttons and shortcuts
 • Optionally hide the "People also ask" section
+• Optionally hide the AI sidebar
+• Optionally open searches in Google's Web view
 • See how many AI Overviews and AI Mode tabs have been hidden
 • Works across Google Search domains worldwide
 • Instant changes without refreshing
@@ -14,18 +16,17 @@ Features
 
 The extension works automatically when you open Google Search and applies your selected settings immediately.
 
-What's New in Version 2.1
-• A redesigned settings popup that follows your system's light or dark theme
-• A counter that shows how many AI Overviews and AI Mode tabs have been hidden
-• Sharper icons
-• The AI Mode Tab examples now open with a click, so they also work with the keyboard and on touch screens
-• Fixed switches animating every time the popup opened
+What's New in Version 2.2
+• New option: hide the AI sidebar on the left of search results and the Google homepage
+• New option: Use Web results, which opens searches in Google's links-only Web view
+• Hide AI Buttons now also hides the "+" menu and the new homepage AI shortcuts
+• "People also ask" is no longer hidden together with AI Overview
 
 Why use this extension?
 This extension allows you to remove or control unwanted AI elements and browse Google the way you prefer.
 
 Privacy
-This extension does not collect or transmit any personal data. All modifications are applied locally in your browser, and your preferences are saved using Chrome's built-in storage. The hidden-item counts are stored only on your device.
+This extension does not collect or transmit any personal data. All modifications are applied locally in your browser, and your preferences are saved using Chrome's built-in storage. A copy of them is kept in Google's site storage in your browser so they apply without delay. The hidden-item counts are stored only on your device.
 
 Open Source
 This project is free and open source. You can view the source code or provide feedback on GitHub:

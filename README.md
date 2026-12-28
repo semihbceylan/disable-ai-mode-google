@@ -34,7 +34,8 @@ The extension is built using plain JavaScript and CSS; it runs at `document_star
 - **Works on every Google Search domain** and in every language.
 - **No network requests** – everything runs locally; the extension loads nothing from the internet.
 - **Persistent settings** – preferences are stored with `chrome.storage.sync` and sync across
-  your devices.
+  your devices. A copy is kept in Google's own site storage in your browser, so the settings
+  apply before the page is drawn.
 - **Zero-flicker bootstrapping** – CSS classes are applied early to prevent UI flashes.
 - **Robust selectors** – the script matches language-independent attributes (such as the AI Mode
   link) with text fallbacks to withstand UI changes.
